@@ -1,4 +1,4 @@
-use aws_sdk_mediaconvert::{Client, error::SdkError, operation::create_job::{CreateJobError, CreateJobOutput}, types::{HlsGroupSettings, Input, JobSettings, LanguageCode::Som, Output, OutputGroup, OutputGroupSettings}};
+use aws_sdk_mediaconvert::{Client, error::SdkError, operation::create_job::{CreateJobError, CreateJobOutput}, types::{HlsGroupSettings, Input, JobSettings, Output, OutputGroup, OutputGroupSettings}};
 use aws_sdk_s3::config::http::HttpResponse;
 
 use crate::media_convert::create_job;
@@ -49,7 +49,7 @@ pub async fn create_hls_job(
 #[cfg(test)]
 mod test {
     use aws_config::BehaviorVersion;
-    use crate::media_convert::{create_hls_job, get_preset};
+    use crate::media_convert::{create_hls_job};
 
 
    #[tokio::test]
