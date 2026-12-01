@@ -1,4 +1,4 @@
-use aws_sdk_mediaconvert::{Client, error::SdkError, operation::create_job::{CreateJobError, CreateJobOutput}, types::{HlsGroupSettings, Input, JobSettings, Output, OutputGroup, OutputGroupSettings}};
+use aws_sdk_mediaconvert::{Client, error::SdkError, operation::create_job::{CreateJobError, CreateJobOutput}, types::{AudioSelector, HlsGroupSettings, Input, JobSettings, Output, OutputGroup, OutputGroupSettings}};
 use aws_sdk_s3::config::http::HttpResponse;
 
 use crate::media_convert::create_job;
@@ -10,9 +10,12 @@ pub async fn create_hls_job(
     destination: &str,
 ) -> Result<CreateJobOutput, SdkError<CreateJobError, HttpResponse>> {
 
+    let audio_selector = AudioSelector::builder()
+        .build();
 
     let input = Input::builder()
         .file_input(input_src)
+        .audio_selectors("Audio Selector 1", audio_selector)
         .build();
 
     let output = Output::builder()
@@ -23,6 +26,7 @@ pub async fn create_hls_job(
     let hls_group_settings = HlsGroupSettings::builder()
         .destination(destination)
         .segment_length(10)
+        .min_segment_length(0)
         .build();
 
     let output_group_settings = OutputGroupSettings::builder()
