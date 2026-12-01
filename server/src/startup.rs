@@ -3,7 +3,7 @@ use actix_session::{SessionMiddleware, storage::RedisSessionStore};
 use actix_web::{App, HttpServer, cookie::Key, dev::Server, middleware::from_fn, web};
 use sqlx::PgPool;
 
-use crate::{authentication::authentication_middle_ware, configuration::{CorsSettings, Settings}, routes::{auth_proxy, episodes, genres, health_check, movies, posters, seasons, series, signin, signout, signup, videos}, s3};
+use crate::{authentication::authentication_middle_ware, configuration::{CorsSettings, Settings}, routes::{auth_proxy, episodes, genres, health_check, movies, posters, seasons, series, signin, signout, signup, videos}};
 
 pub struct Application {
     pub port: u16,
@@ -27,9 +27,10 @@ impl Application {
 
         let pool = PgPool::connect_lazy_with(config.database.with_db());
 
-        let s3_config = s3::config::config().await;
-        let s3_client = aws_sdk_s3::Client::new(&s3_config);
-        let server = run(listener, pool, config.cors, config.redis_uri, config.s3.bucket, config.s3.presigned_expires_in, s3_client, config.cloudfront.domain).await;
+        let aws_config = config.aws.config().await;
+        let s3_client = aws_sdk_s3::Client::new(&aws_config);
+        let media_convert_client = aws_sdk_mediaconvert::Client::new(&aws_config);
+        let server = run(listener, pool, config.cors, config.redis_uri, config.s3.bucket, config.s3.presigned_expires_in, s3_client, media_convert_client, config.cloudfront.domain).await;
 
         
 
@@ -44,9 +45,10 @@ impl Application {
     }
 }
 
-pub async fn run(listener: TcpListener, pool: PgPool, cors: CorsSettings, redis_uri: String, bucket: String, presigned_expires_in: u64, s3_client: aws_sdk_s3::Client, cloudfront_domain_name: String) -> Server {
+pub async fn run(listener: TcpListener, pool: PgPool, cors: CorsSettings, redis_uri: String, bucket: String, presigned_expires_in: u64, s3_client: aws_sdk_s3::Client, media_convert_client: aws_sdk_mediaconvert::Client, cloudfront_domain_name: String) -> Server {
    
     let s3_client = web::Data::new(s3_client);
+    let media_convert_client = web::Data::new(media_convert_client);
     let pool = web::Data::new(pool);
     let bucket = web::Data::new(Bucket(bucket));
     let cloud_front_domain = web::Data::new(CloudFrontDomain(cloudfront_domain_name));
@@ -100,7 +102,8 @@ pub async fn run(listener: TcpListener, pool: PgPool, cors: CorsSettings, redis_
                 .app_data(pool.clone()) 
                 .app_data(bucket.clone())  
                 .app_data(presigned_expires_in.clone())  
-                .app_data(s3_client.clone())  
+                .app_data(s3_client.clone())
+                .app_data(media_convert_client.clone())  
                 .app_data(cloud_front_domain.clone())
         }
     )

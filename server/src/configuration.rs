@@ -1,4 +1,5 @@
 use actix_cors::Cors;
+use aws_config::{BehaviorVersion, SdkConfig};
 use serde::Deserialize;
 use sqlx::postgres::{PgConnectOptions, PgSslMode};
 
@@ -12,8 +13,17 @@ pub struct Settings {
     pub redis_uri: String,
     pub s3: S3Settings,
     pub cloudfront: CloudfrontSettings,
+    pub aws: AWSSettings,
 }
 
+#[derive(serde::Deserialize, Clone, Debug)]
+pub struct AWSSettings;
+
+impl AWSSettings {
+    pub async fn config(&self) -> SdkConfig {
+        aws_config::load_defaults(BehaviorVersion::latest()).await
+    }
+}
 
 #[derive(serde::Deserialize, Clone, Debug)]
 pub struct DatabaseSettings {

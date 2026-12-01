@@ -6,3 +6,4 @@ pub mod session;
 pub mod errors;
 pub mod domain;
 pub mod s3;
+pub mod media_convert;
