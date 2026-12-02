@@ -2,6 +2,7 @@ use std::net::TcpListener;
 use actix_session::{SessionMiddleware, storage::RedisSessionStore};
 use actix_web::{App, HttpServer, cookie::Key, dev::Server, middleware::from_fn, web};
 use sqlx::PgPool;
+use tracing_actix_web::TracingLogger;
 
 use crate::{authentication::authentication_middle_ware, configuration::{CorsSettings, Settings}, routes::{auth_proxy, episodes, genres, health_check, movies, posters, seasons, series, signin, signout, signup, videos}};
 
@@ -62,6 +63,7 @@ pub async fn run(listener: TcpListener, pool: PgPool, cors: CorsSettings, redis_
         move || {
 
             App::new()
+                .wrap(TracingLogger::default())
                 .wrap(
                     SessionMiddleware::new(
                         redis_store.clone(),
