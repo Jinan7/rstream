@@ -10,8 +10,9 @@ services:
       repo: Jinan7/rstream
     health_check:
       http_path: /health_check
-    internal_ports: 
-      - 8000
+    http_port: 8000
+    routes:
+      - path: /server
     instance_count: 1
     instance_size_slug: basic-xxs
     envs:
