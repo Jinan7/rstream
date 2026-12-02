@@ -1,2 +1,4 @@
 mod post;
-pub use post::*;
+mod get;
+pub use post::post;
+pub use get::*;

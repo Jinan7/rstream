@@ -5,7 +5,7 @@ use aws_sdk_s3::{types::{CompletedMultipartUpload, CompletedPart}};
 use serde::{Deserialize};
 use sqlx::PgPool;
 
-use crate::{errors::{bad_request, internal_server_error}, routes::videos::{PathInfo, QueryInfo, update_movie_video}, s3::complete_multipart::complete_multipart_upload, startup::{Bucket, CloudFrontDomain}};
+use crate::{errors::{bad_request, internal_server_error}, media_convert::create_hls_job, routes::videos::{PathInfo, QueryInfo, update_movie_hls, update_movie_video}, s3::complete_multipart::complete_multipart_upload, startup::{Bucket, CloudFrontDomain}};
 
 
 #[derive(Deserialize)]
@@ -24,6 +24,7 @@ pub struct Part {
 pub async fn complete_multipart(
     pool: web::Data<PgPool>,
     client: web::Data<aws_sdk_s3::Client>,
+    media_convert_client: web::Data<aws_sdk_mediaconvert::Client>,
     bucket: web::Data<Bucket>,
     info: web::Path<PathInfo>,
     query: web::Query<QueryInfo>,
@@ -71,6 +72,22 @@ pub async fn complete_multipart(
     let url = format!("https://{}/{}", &cloudfront_domain.0, key);
 
     update_movie_video(&tv, &pool, id, &url).await.map_err(internal_server_error)?;
+    let file_name = info.key.split('.').collect::<Vec<&str>>()[0];
+
+    let hls_input_src = format!("s3://rstream-blob-storage/{}",key);
+    let hls_destination = format!("s3://rstream-blob-storage/videos/hls/{}/{}",info.id, file_name);
+
+    let _output = create_hls_job(&media_convert_client, &hls_input_src, &hls_destination)
+        .await
+        .map_err(internal_server_error)?;
+    
+    let file_name = info.key.split('.').collect::<Vec<&str>>()[0];
+    
+    let file_name = format!("{}.m3u8", file_name);
+    let hls_key = format!("videos/hls/{}/{}", info.id,file_name);
+    let hls_url = format!("https://{}/{}", &cloudfront_domain.0, hls_key);
+
+    update_movie_hls(&tv, &pool, id, &hls_url).await.map_err(internal_server_error)?;
 
     Ok(HttpResponse::Ok().finish())
 }

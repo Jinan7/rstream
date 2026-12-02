@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO series_genre_relation(\n                id,\n                series_id,\n                genre_id\n            ) VALUES ($1, $2, $3)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "74ca7229e9f048f2b0dc02ac4cf4a027d6164046062ea4b3ca2470348d1869a6"
+}

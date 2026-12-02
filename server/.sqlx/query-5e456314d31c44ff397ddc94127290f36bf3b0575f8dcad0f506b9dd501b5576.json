@@ -1,0 +1,158 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT \n                series.id,\n                title,\n                duration,\n                release_date,\n                directors,\n                writers,\n                stars,\n                imdb_rating,\n                popularity,\n                portrait_url,\n                banner_url,\n                summary\n             FROM series\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "series",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "title",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "series",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "duration",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "series",
+            "name": "duration"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "release_date",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "series",
+            "name": "release_date"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "directors",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "series",
+            "name": "directors"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "writers",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "series",
+            "name": "writers"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "stars",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "series",
+            "name": "stars"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "imdb_rating",
+        "type_info": "Float8",
+        "origin": {
+          "Table": {
+            "table": "series",
+            "name": "imdb_rating"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "popularity",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "series",
+            "name": "popularity"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "portrait_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "series",
+            "name": "portrait_url"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "banner_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "series",
+            "name": "banner_url"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "summary",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "series",
+            "name": "summary"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "5e456314d31c44ff397ddc94127290f36bf3b0575f8dcad0f506b9dd501b5576"
+}

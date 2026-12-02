@@ -104,9 +104,10 @@ async fn insert_movie(
             summary,
             portrait_url,
             banner_url,
-            video_url
+            video_url,
+            hls_url
         )
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, '', '', '')"#,
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, '', '', '', '')"#,
         id,
         movie.title,
         movie.release_date,

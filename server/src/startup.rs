@@ -83,6 +83,7 @@ pub async fn run(listener: TcpListener, pool: PgPool, cors: CorsSettings, redis_
                             .route("/movies", web::post().to(movies::post))
                             .route("/movies", web::get().to(movies::get))
                             .route("/series", web::post().to(series::post))
+                            .route("/series", web::get().to(series::get))
                             .route("/seasons", web::post().to(seasons::post))
                             .route("/episodes", web::post().to(episodes::post))
                             .route("/posters/multipart/{id}/{key}", web::get().to(posters::create_multipart))

@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO episodes(\n                id,\n                title,\n                index,\n                season,\n                duration,\n                release_date,\n                summary,\n                portrait_url,\n                banner_url,\n                video_url,\n                hls_url\n            ) VALUES ($1, $2, $3, $4, $5, $6, $7, '', '', '', '')\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Int4",
+        "Uuid",
+        "Int4",
+        "Date",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7a8463a940a3f2aeb793eb748d95cf7afe42fa5555ee120456e550b9e16ac108"
+}

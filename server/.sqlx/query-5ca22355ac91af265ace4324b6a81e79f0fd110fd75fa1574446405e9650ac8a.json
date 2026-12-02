@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO series(\n                id,\n                title,\n                release_date,\n                duration,\n                imdb_rating,\n                popularity,\n                directors,\n                writers,\n                stars,\n                summary,\n                portrait_url,\n                banner_url\n            )\n            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, '', '')\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Date",
+        "Int4",
+        "Float8",
+        "Int4",
+        "TextArray",
+        "TextArray",
+        "TextArray",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5ca22355ac91af265ace4324b6a81e79f0fd110fd75fa1574446405e9650ac8a"
+}

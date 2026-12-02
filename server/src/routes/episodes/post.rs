@@ -56,8 +56,9 @@ pub async fn insert_episode(
                 summary,
                 portrait_url,
                 banner_url,
-                video_url
-            ) VALUES ($1, $2, $3, $4, $5, $6, $7, '', '', '')
+                video_url,
+                hls_url
+            ) VALUES ($1, $2, $3, $4, $5, $6, $7, '', '', '', '')
         "#,
         id,
         episode.title,

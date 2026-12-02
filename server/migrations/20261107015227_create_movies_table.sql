@@ -12,5 +12,6 @@ CREATE TABLE movies(
     summary TEXT NOT NULL,
     portrait_url TEXT NOT NULL,
     banner_url TEXT NOT NULL,
-    video_url TEXT NOT NULL
+    video_url TEXT NOT NULL,
+    hls_url TEXT NOT NULL
 );

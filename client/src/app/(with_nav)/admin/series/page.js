@@ -6,7 +6,7 @@ import AddNewMovie from "../movies/_components/add_new_movie_button";
 import Button from "@/app/(with_nav)/_components/button";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { getMovies } from "./lib/api";
+import { getSeries } from "./lib/api";
 
 export default function AdminConsole() {
 
@@ -16,8 +16,8 @@ export default function AdminConsole() {
 
         (async () => {
             try {
-                let data = await getMovies()
-                setMovies(data.movies)
+                let data = await getSeries()
+                setMovies(data.series)
             } catch (e) {
                 
             }  
