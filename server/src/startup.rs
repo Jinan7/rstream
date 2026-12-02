@@ -77,7 +77,7 @@ pub async fn run(listener: TcpListener, pool: PgPool, cors: CorsSettings, redis_
                         .route("/signin", web::post().to(signin::post))
                         .service(
                             web::scope("")
-                            .wrap(cors.clone().cors_from_settings())
+                            // .wrap(cors.clone().cors_from_settings())
                             // .wrap(from_fn(authentication_middle_ware))
                             .route("/auth_proxy", web::get().to(auth_proxy::get))
                             .route("/signout", web::get().to(signout::get))
