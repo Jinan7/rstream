@@ -11,8 +11,6 @@ services:
     health_check:
       http_path: /health_check
     http_port: 8000
-    routes:
-      - path: /server
     instance_count: 1
     instance_size_slug: basic-xxs
     envs:
@@ -47,8 +45,18 @@ services:
     http_port: 3000
     instance_count: 1
     instance_size_slug: basic-xxs
-    routes:
-      - path: /
+ingress:
+  rules:
+    - match:
+        path:
+          prefix: /server
+      component:
+        name: rstream-server
+    - match:
+        path:
+          prefix: /
+      component:
+        name: rstream-client
 databases:
   - engine: PG
     name: rstream
