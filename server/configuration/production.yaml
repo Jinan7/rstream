@@ -2,4 +2,4 @@ application:
   host: 0.0.0.0
 database:
   require_ssl: true
-redis_uri: "rediss://default:AVNS_hg__j7Mice7EQUt2lGP@db-vk-nyc3-99935-do-user-40034505-0.j.db.ondigitalocean.com:25061"
+
