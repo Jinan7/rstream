@@ -18,9 +18,19 @@ pub async fn create_hls_job(
         .audio_selectors("Audio Selector 1", audio_selector)
         .build();
 
-    let output = Output::builder()
+    let output_1080 = Output::builder()
         .name_modifier("-1080p")
         .preset("System-Avc_16x9_1080p_29_97fps_8500kbps")
+        .build();
+
+    let output_720 = Output::builder()
+        .name_modifier("-720p")
+        .preset("System-Avc_16x9_720p_29_97fps_3500kbps")
+        .build();
+
+    let output_360 = Output::builder()
+        .name_modifier("-360p")
+        .preset("System-Avc_16x9_360p_29_97fps_600kbps")
         .build();
 
     let hls_group_settings = HlsGroupSettings::builder()
@@ -36,7 +46,9 @@ pub async fn create_hls_job(
 
     let output_groups = OutputGroup::builder()
         .output_group_settings(output_group_settings)
-        .outputs(output)
+        .outputs(output_1080)
+        .outputs(output_720)
+        .outputs(output_360)
         .build();
 
     let job_settings = JobSettings::builder()
