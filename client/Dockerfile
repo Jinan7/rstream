@@ -45,7 +45,7 @@ COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 
 ENV NODE_ENV=production
-ENV NEXT_PUBLIC_API_BASE_URL='https://rstream-blgkf.ondigitalocean.app/server/api/v1/'
+ENV NEXT_PUBLIC_API_BASE_URL='https://rstream-9wh2d.ondigitalocean.app/server/api/v1/'
 # ... before the build step
 
 # Next.js collects completely anonymous telemetry data about general usage.
