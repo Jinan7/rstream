@@ -26,6 +26,7 @@ impl Application {
             .expect("failed to get listener address")
             .port();
 
+        tracing::info!("db config: {:?}", config.database.with_db());
         let pool = PgPool::connect_lazy_with(config.database.with_db());
 
         let aws_config = config.aws.config().await;
@@ -63,6 +64,7 @@ pub async fn run(listener: TcpListener, pool: PgPool, cors: CorsSettings, redis_
         move || {
 
             App::new()
+                //actix web's trace logger: emits trace spans on every request
                 .wrap(TracingLogger::default())
                 // .wrap(
                 //     SessionMiddleware::new(
