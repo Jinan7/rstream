@@ -34,7 +34,7 @@ services:
         value: ${rstream.DATABASE}
       - key: APP_REDIS_URI
         scope: RUN_TIME
-        value: "my new redis uri"
+        value: ${REDIS_URL}
   - name: rstream-client
     dockerfile_path: ./client/Dockerfile
     source_dir: ./client

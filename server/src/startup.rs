@@ -28,6 +28,7 @@ impl Application {
 
         tracing::info!("db config: {:?}", config.database.with_db());
         tracing::info!("redis uri: {:?}", config.redis_uri);
+        tracing::info!("database uri: {:?}", config.database.password);
         let pool = PgPool::connect_lazy_with(config.database.with_db());
 
         let aws_config = config.aws.config().await;
