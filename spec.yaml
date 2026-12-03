@@ -34,7 +34,7 @@ services:
         value: ${rstream.DATABASE}
       - key: APP_REDIS_URI
         scope: RUN_TIME
-        value: ${db-vk-nyc3-99935.REDIS_URL}
+        value: ${db-vk-nyc3-99935.USERNAME}
   - name: rstream-client
     dockerfile_path: ./client/Dockerfile
     source_dir: ./client
