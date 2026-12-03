@@ -57,13 +57,13 @@ pub async fn run(listener: TcpListener, pool: PgPool, cors: CorsSettings, redis_
     let cloud_front_domain = web::Data::new(CloudFrontDomain(cloudfront_domain_name));
     let presigned_expires_in = web::Data::new(PresignedExpiresIn(presigned_expires_in));
     let session_key = Key::generate();
-    let redis_store = RedisSessionStore::new(redis_uri )
-        .await
-        .map_err(|e| {
-            tracing::error!("Failed to connect to redis: {:?}", e);
-            e
-        })
-        .expect("Failed to create redis session store");
+    // let redis_store = RedisSessionStore::new(redis_uri )
+    //     .await
+    //     .map_err(|e| {
+    //         tracing::error!("Failed to connect to redis: {:?}", e);
+    //         e
+    //     })
+    //     .expect("Failed to create redis session store");
 
     HttpServer::new(
         move || {
@@ -71,12 +71,12 @@ pub async fn run(listener: TcpListener, pool: PgPool, cors: CorsSettings, redis_
             App::new()
                 //actix web's trace logger: emits trace spans on every request
                 .wrap(TracingLogger::default())
-                .wrap(
-                    SessionMiddleware::new(
-                        redis_store.clone(),
-                        session_key.clone(),
-                    )
-                )
+                // .wrap(
+                //     SessionMiddleware::new(
+                //         redis_store.clone(),
+                //         session_key.clone(),
+                //     )
+                // )
                 .route("/health_check", web::get().to(health_check))
                 .service(
                     web::scope("/api/v1")
