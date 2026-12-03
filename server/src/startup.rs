@@ -1,6 +1,6 @@
 use std::net::TcpListener;
 use actix_session::{SessionMiddleware, storage::RedisSessionStore};
-use actix_web::{App, HttpServer, cookie::Key, dev::Server, middleware::from_fn, web};
+use actix_web::{App, HttpServer, cookie::Key, dev::Server, middleware::{Logger, from_fn}, web};
 use sqlx::PgPool;
 use tracing_actix_web::TracingLogger;
 

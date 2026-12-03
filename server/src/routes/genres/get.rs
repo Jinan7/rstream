@@ -3,6 +3,10 @@ use sqlx::PgPool;
 
 use crate::{domain::Genre, errors::internal_server_error};
 
+#[tracing::instrument(
+    name = "Getting all Genres"
+    skip(pool)
+)]
 pub async fn get(
     pool: web::Data<PgPool>
 ) -> Result<HttpResponse, actix_web::Error> {
@@ -16,6 +20,10 @@ pub async fn get(
     Ok(response)
 }
 
+#[tracing::instrument(
+    name = "Querying Genres Table",
+    skip(pool)
+)]
 async fn query_genres(
     pool: &PgPool
 ) -> Result<Vec<Genre>, sqlx::Error>{
@@ -24,7 +32,11 @@ async fn query_genres(
         "SELECT * FROM genres"
     )
     .fetch_all(pool)
-    .await?;
+    .await
+    .map_err(|e| {
+        tracing::error!("Failed to execute query : {:?}", e);
+        e
+    })?;
 
     let genres = records.
         into_iter().
