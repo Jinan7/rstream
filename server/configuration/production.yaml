@@ -2,3 +2,7 @@ application:
   host: 0.0.0.0
 database:
   require_ssl: true
+aws:
+  region: "my-prod-aws-region"
+  access_key_id: "my-prod-aws-access-key-id"
+  secret_access_key: "my-prod-aws-secret-access-key"

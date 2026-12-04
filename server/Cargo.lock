@@ -228,6 +228,7 @@ dependencies = [
  "anyhow",
  "argon2",
  "aws-config",
+ "aws-credential-types",
  "aws-sdk-mediaconvert",
  "aws-sdk-s3",
  "chrono",

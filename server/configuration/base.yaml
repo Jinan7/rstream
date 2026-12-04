@@ -23,3 +23,6 @@ cors:
   max-age: 3600
   block-on-origin-mismatch: false
 aws:
+  region: "my-local-aws-region"
+  access_key_id: "my-local-aws-access-key-id"
+  secret_access_key: "my-local-aws-secret-access-key"

@@ -1,8 +1,8 @@
 use actix_cors::Cors;
-use aws_config::{BehaviorVersion, SdkConfig};
+use aws_config::{BehaviorVersion, Region, SdkConfig, environment};
+use aws_credential_types::{Credentials, provider::{ProvideCredentials}};
 use serde::Deserialize;
 use sqlx::postgres::{PgConnectOptions, PgSslMode};
-
 
 #[derive(serde::Deserialize, Clone, Debug)]
 
@@ -16,12 +16,60 @@ pub struct Settings {
     pub aws: AWSSettings,
 }
 
+impl Settings {
+
+    pub async fn get_s3_config(&self) -> aws_sdk_s3::config::Config {
+        let aws_config = self.aws.config().await;
+
+        let environment = get_environment();
+
+        match environment.as_str() {
+            "production" => {
+                aws_sdk_s3::config::Builder::from(&aws_config)
+                    .region(Region::new(self.aws.region.clone()))
+                    .credentials_provider(self.aws.clone())
+                    .build()
+            }
+            _ => aws_sdk_s3::config::Builder::from(&aws_config).build()
+        }
+        
+    }
+}
+
 #[derive(serde::Deserialize, Clone, Debug)]
-pub struct AWSSettings;
+pub struct AWSSettings {
+    pub region: String,
+    pub access_key_id: String,
+    pub secret_access_key: String,
+}
 
 impl AWSSettings {
     pub async fn config(&self) -> SdkConfig {
         aws_config::load_defaults(BehaviorVersion::latest()).await
+    }
+
+    pub async fn provide_credentials(self) -> Self {
+        self
+    }
+}
+
+impl ProvideCredentials for AWSSettings {
+
+    fn provide_credentials<'a>(&'a self) -> aws_credential_types::provider::future::ProvideCredentials<'a>
+    where
+        Self: 'a
+    {
+        aws_credential_types::provider::future::ProvideCredentials::new(
+            async {
+                let credentials = Credentials::builder()
+                    .access_key_id(&self.access_key_id)
+                    .secret_access_key(&self.secret_access_key)
+                    .provider_name("rstream credentials provider")
+                    .build();
+
+                aws_credential_types::provider::Result::Ok(credentials)
+            }
+        )
     }
 }
 
@@ -150,6 +198,14 @@ impl CorsSettings {
     }
 }
 
+fn get_environment() -> Environment {
+    let environment: Environment = std::env::var("APP_ENVIRONMENT")
+    .unwrap_or_else(|_| "local".into())
+    .try_into()
+    .expect("Failed to parse APP_ENVIRONMENT");
+    environment
+}
+
 pub fn get_configuration() -> Result<Settings, config::ConfigError> {
 
     let base_path = std::env::current_dir()
@@ -158,10 +214,7 @@ pub fn get_configuration() -> Result<Settings, config::ConfigError> {
     let configuration_directory = base_path.join("configuration");
 
 
-    let environment: Environment = std::env::var("APP_ENVIRONMENT")
-    .unwrap_or_else(|_| "local".into())
-    .try_into()
-    .expect("Failed to parse APP_ENVIRONMENT");
+    let environment = get_environment();
 
    
 
@@ -235,3 +288,6 @@ impl DatabaseSettings {
         self.without_db().database(&self.database_name)
     }
 }
+
+
+
