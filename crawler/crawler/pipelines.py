@@ -6,8 +6,57 @@
 
 # useful for handling different item types with a single interface
 from itemadapter import ItemAdapter
+from scrapy.pipelines.images import ImagesPipeline
+import mimetypes
+from crawler.items import MovieInfoItem
 
+class PortraitPipeline(ImagesPipeline):
+    
 
-class ImdbScraperPipeline:
-    def process_item(self, item):
+    def file_path(self, request, response = None, info = None, *, item = None):
+        adapter = ItemAdapter(item)
+        name = adapter.get("title")
+        file_name = f"{name}/portrait"
+
+        if response is None:
+            return file_name
+
+        content_type = response.headers["Content-Type"].decode()
+        return file_name + (mimetypes.guess_extension(content_type) or "")
+
+    def item_completed(self, results, item, info):
+        adapter = ItemAdapter(item)
+        adapter["image_urls"] = [adapter["banner_url"]]
+        
         return item
+
+class BannerPipeline(ImagesPipeline):
+
+    def file_path(self, request, response = None, info = None, *, item = None):
+        adapter = ItemAdapter(item)
+        name = adapter.get("title")
+        file_name = f"{name}/banner"
+
+        if response is None:
+            return file_name
+
+        content_type = response.headers["Content-Type"].decode()
+        return file_name + (mimetypes.guess_extension(content_type) or "")
+    
+class MovieInfoPipeline:
+
+    def process_item(self, item):
+
+        adapter = ItemAdapter(item)
+
+        return MovieInfoItem(
+            title=adapter.get("title"),
+            release_date=adapter.get("release_date"),
+            duration=adapter.get("duration"),
+            rating=adapter.get("rating"),
+            genres=adapter.get("genres"),
+            directors=adapter.get("directors"),
+            writers=adapter.get("writers"),
+            stars=adapter.get("stars"),
+            summary=adapter.get("summary"),
+        )
