@@ -31,8 +31,7 @@ impl Application {
         tracing::info!("database uri: {:?}", config.database.password);
         let pool = PgPool::connect_lazy_with(config.database.with_db());
         let aws_config = config.aws.config().await;
-        let s3_config = config.get_s3_config().await;
-        let s3_client = aws_sdk_s3::Client::from_conf(s3_config);
+        let s3_client = config.get_s3_client().await;
         let media_convert_client = aws_sdk_mediaconvert::Client::new(&aws_config);
         let server = run(listener, pool, config.cors, config.redis_uri, config.s3.bucket, config.s3.presigned_expires_in, s3_client, media_convert_client, config.cloudfront.domain).await;
 
@@ -85,7 +84,7 @@ pub async fn run(listener: TcpListener, pool: PgPool, cors: CorsSettings, redis_
                         .route("/signin", web::post().to(signin::post))
                         .service(
                             web::scope("")
-                            // .wrap(cors.clone().cors_from_settings())
+                            .wrap(cors.clone().cors_from_settings())
                             // .wrap(from_fn(authentication_middle_ware))
                             .route("/auth_proxy", web::get().to(auth_proxy::get))
                             .route("/signout", web::get().to(signout::get))

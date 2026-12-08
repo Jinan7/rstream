@@ -53,7 +53,7 @@ class MovieInfoPipeline:
 
         release_date = adapter.get("release_date")
         release_date = dateparser.parse(release_date)
-        release_date = release_date.strftime("%Y %m %d")
+        release_date = str(release_date.date())
         duration = adapter.get("duration")
         duration = int(Duration(duration).to_minutes())
         rating = adapter.get("rating")

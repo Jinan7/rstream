@@ -18,19 +18,23 @@ pub struct Settings {
 
 impl Settings {
 
-    pub async fn get_s3_config(&self) -> aws_sdk_s3::config::Config {
+    pub async fn get_s3_client(&self) -> aws_sdk_s3::client::Client {
         let aws_config = self.aws.config().await;
 
         let environment = get_environment();
 
         match environment.as_str() {
             "production" => {
-                aws_sdk_s3::config::Builder::from(&aws_config)
+                let s3_config = aws_sdk_s3::config::Builder::from(&aws_config)
                     .region(Region::new(self.aws.region.clone()))
                     .credentials_provider(self.aws.clone())
-                    .build()
+                    .build();
+                aws_sdk_s3::Client::from_conf(s3_config)
             }
-            _ => aws_sdk_s3::config::Builder::from(&aws_config).build()
+            _ => {
+                let config = aws_config::defaults(BehaviorVersion::latest()).load().await;
+                aws_sdk_s3::Client::new(&config)
+            }
         }
         
     }

@@ -2,6 +2,7 @@ use actix_web_server::configuration::{DatabaseSettings, get_configuration};
 use actix_web_server::startup::Application;
 use sqlx::{AssertSqlSafe, Connection, PgConnection, PgPool};
 
+
 pub struct TestApp {
     pub address: String,
     pub pool: PgPool,
