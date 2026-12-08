@@ -12,9 +12,8 @@ pub struct Series {
     pub release_date: NaiveDate,
     pub duration: i32,
     #[serde(rename = "imdbRating")]
-    pub imdb_rating: f64,
+    pub rating: f64,
     pub genres: Vec<String>,
-    pub popularity: i32,
     pub directors: Vec<String>,
     pub writers: Vec<String>,
     pub stars: Vec<String>,
@@ -62,8 +61,7 @@ pub async fn insert_series(
                 title,
                 release_date,
                 duration,
-                imdb_rating,
-                popularity,
+                rating,
                 directors,
                 writers,
                 stars,
@@ -71,14 +69,13 @@ pub async fn insert_series(
                 portrait_url,
                 banner_url
             )
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, '', '')
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, '', '')
         "#,
         id,
         series.title,
         series.release_date,
         series.duration,
-        series.imdb_rating,
-        series.popularity,
+        series.rating,
         &series.directors,
         &series.writers,
         &series.stars,

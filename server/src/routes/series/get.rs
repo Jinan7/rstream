@@ -14,9 +14,7 @@ pub struct Series {
     #[serde(rename = "releaseDate")]
     pub release_date: NaiveDate,
     pub duration: i32,
-    #[serde(rename = "imdbRating")]
-    pub imdb_rating: f64,
-    pub popularity: i32,
+    pub rating: f64,
     pub directors: Vec<String>,
     pub writers: Vec<String>,
     pub stars: Vec<String>,
@@ -62,8 +60,7 @@ async fn select_all_series(
                 directors,
                 writers,
                 stars,
-                imdb_rating,
-                popularity,
+                rating,
                 portrait_url,
                 banner_url,
                 summary
@@ -87,8 +84,7 @@ async fn select_all_series(
                 directors: r.directors,
                 writers: r.writers,
                 stars: r.stars,
-                imdb_rating: r.imdb_rating,
-                popularity: r.popularity,
+                rating: r.rating,
                 portrait_url: r.portrait_url,
                 banner_url: r.banner_url,
                 summary: r.summary

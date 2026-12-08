@@ -1,5 +1,5 @@
 use actix_cors::Cors;
-use aws_config::{BehaviorVersion, Region, SdkConfig, environment};
+use aws_config::{BehaviorVersion, Region, SdkConfig};
 use aws_credential_types::{Credentials, provider::{ProvideCredentials}};
 use serde::Deserialize;
 use sqlx::postgres::{PgConnectOptions, PgSslMode};

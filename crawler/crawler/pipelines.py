@@ -8,6 +8,8 @@
 from itemadapter import ItemAdapter
 from scrapy.pipelines.images import ImagesPipeline
 import mimetypes
+import dateparser
+from durations import Duration
 from crawler.items import MovieInfoItem
 
 class PortraitPipeline(ImagesPipeline):
@@ -49,14 +51,34 @@ class MovieInfoPipeline:
 
         adapter = ItemAdapter(item)
 
+        release_date = adapter.get("release_date")
+        release_date = dateparser.parse(release_date)
+        release_date = release_date.strftime("%Y %m %d")
+        duration = adapter.get("duration")
+        duration = int(Duration(duration).to_minutes())
+        rating = adapter.get("rating")
+        rating = float(rating.rstrip("%").strip())
+        genres = self.parse_genres(adapter.get("genres"))
         return MovieInfoItem(
             title=adapter.get("title"),
-            release_date=adapter.get("release_date"),
-            duration=adapter.get("duration"),
-            rating=adapter.get("rating"),
-            genres=adapter.get("genres"),
+            release_date=release_date,
+            duration=duration,
+            rating=rating,
+            genres=genres,
             directors=adapter.get("directors"),
             writers=adapter.get("writers"),
             stars=adapter.get("stars"),
             summary=adapter.get("summary"),
         )
+
+
+    def parse_genres(self, genres):
+
+        result = []
+        for genre in genres:
+            items = genre.split('&')
+            for item in items:
+                item = item.strip()
+                result.append(item.lower())
+
+        return result

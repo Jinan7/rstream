@@ -5,7 +5,13 @@ class IMDBSpider(scrapy.Spider):
 
     name = "rotten-tomatoes"
     start_urls = [
-        "https://www.rottentomatoes.com/browse/movies_at_home/genres:action"
+        "https://www.rottentomatoes.com/browse/movies_at_home/genres:action",
+        "https://www.rottentomatoes.com/browse/movies_at_home/genres:adventure",
+        "https://www.rottentomatoes.com/browse/movies_at_home/genres:crime",
+        "https://www.rottentomatoes.com/browse/movies_at_home/genres:drama",
+        "https://www.rottentomatoes.com/browse/movies_at_home/genres:comedy",
+        "https://www.rottentomatoes.com/browse/movies_at_home/genres:anime",
+        "https://www.rottentomatoes.com/browse/movies_at_home/genres:animation"
     ]
 
     def parse(self, response):
