@@ -9,6 +9,10 @@ const removeFormInput = (dispatch, id) => {
     dispatch({type:"delete", key:id})
 }
 
+const initialize = (dispatch, inputs) => {
+    dispatch({type:"initialize", value:inputs})
+}
+
 const multiFormReducer = (state, action) => {
 
     switch (action.type) {
@@ -20,10 +24,20 @@ const multiFormReducer = (state, action) => {
             let newState = state.filter((d) => d.key != action.key)
             return newState
         }
+        case "initialize": {
+            
+            let newState = []
+            action.value.map((input) => {
+                newState.push({key:v4(), value:input})
+            })
+
+            return newState
+        }
+
 
     }
 }
 
 const useMultiFormReducer = (initial) => useReducer(multiFormReducer, initial)
 
-export {addFormInput, removeFormInput, useMultiFormReducer}
+export {addFormInput, removeFormInput, useMultiFormReducer, initialize}

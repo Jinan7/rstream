@@ -5,7 +5,7 @@ import prettyMilliseconds from "pretty-ms"
 export default function MovieCard({ movie }) {
 
 
-    let { title, releaseDate, duration, portraitUrl } = movie
+    let { id, title, releaseDate, duration, portraitUrl } = movie
 
     let timestamp = new Date(Date.parse(releaseDate))
     let year = timestamp.getFullYear()
@@ -33,7 +33,7 @@ export default function MovieCard({ movie }) {
                     <p className="text-[14px]">2M</p>
                 </div>
             </div>
-            <Link className="flex items-center" href={"./edit"}>
+            <Link className="flex items-center" href={`./movies/edit/${id}`}>
                 <Edit className="size-[16px]"/>
             </Link>
         </div>

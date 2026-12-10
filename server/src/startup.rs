@@ -91,6 +91,8 @@ pub async fn run(listener: TcpListener, pool: PgPool, cors: CorsSettings, redis_
                             .route("/genres", web::get().to(genres::get))
                             .route("/movies", web::post().to(movies::post))
                             .route("/movies", web::get().to(movies::get))
+                            .route("/movies/{id}", web::get().to(movies::get_one))
+                            .route("/movies/genres/{id}", web::get().to(movies::get_genres))
                             .route("/series", web::post().to(series::post))
                             .route("/series", web::get().to(series::get))
                             .route("/seasons", web::post().to(seasons::post))
