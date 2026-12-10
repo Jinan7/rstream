@@ -9,23 +9,32 @@ import LeftIconButton from "@/app/(with_nav)/_components/left_icon_button";
 import RightIconButton from "@/app/(with_nav)/_components/right_icon_button";
 import { useEffect, useState } from "react";
 import { getMovies } from "../../_lib/api";
+import prettyMilliseconds from "pretty-ms";
 
 export default function BannerCarouselWeb({ children, type }) {
 
     let [movies, setMovies] = useState([])
-    useEffect(() => {
+    let [api, setApi] = useState()
+    let [currentBanner, setCurrentBanner] = useState(0)
 
+    useEffect(() => {
         (async () => {     
             let data = await getMovies({
                 category: "new",
                 limit: 5
             });
-            console.log(data.movies)
             setMovies(data.movies)
         })()
     }, [])
 
 
+    useEffect(() => {
+
+        api?.on("settle", (event) => {
+            setCurrentBanner(event.selectedScrollSnap())
+        })
+
+    },[api])
 
     return (
         <div className="rounded-[8px] overflow-hidden">
@@ -39,6 +48,7 @@ export default function BannerCarouselWeb({ children, type }) {
                         delay: 10000
                     })
                 ]}
+                setApi={setApi}
             >
                 <CarouselContent className="h-[512px] rounded-md -mt-0">
                     {
@@ -59,20 +69,16 @@ export default function BannerCarouselWeb({ children, type }) {
                 <div className="absolute bottom-4 left-4 w-6/10 flex flex-col gap-6">
                     <div className="movie-info flex flex-col gap-4">
                         <div className="flex flex-col gap-3">
-                            <h1 className="text-rsurface-text text-[25px] font-extrabold">AVATAR 3: FIRE AND ASH</h1>
+                            <h1 className="text-rsurface-text text-[25px] font-extrabold">{movies[currentBanner]?.title}</h1>
                             <div className="movie-meta-data flex flex-row items-center gap-1.5">
-                                <p className="text-rsurface-text">2023</p>
+                                <p className="text-rsurface-text">{new Date(movies[currentBanner]?.releaseDate).getFullYear()}</p>
                                 <Dot className="text-white"/>
-                                <p className="text-rsurface-text">3 hrs</p>
-                                <Dot className="text-white"/>
-                                <p className="text-rsurface-text">IMDB 8.3<span>/10</span></p>
+                                <p className="text-rsurface-text">{prettyMilliseconds(movies[currentBanner]?.duration * 60 * 1000)}</p>
+                                {/* <Dot className="text-white"/>
+                                <p className="text-rsurface-text">{`RT: ${movies[currentBanner]?.rating}`}%</p> */}
                             </div>
                         </div>
-                        <p className="movie-summary text-rsecondary-text text-[16px]">
-                            Avatar: Fire and Ash is an epic sci-fi adventure that continues
-                            the journey of Jake Sally and Neytiri as they protect their family
-                            and Pandora from growing threats
-                        </p>      
+                        <p className="movie-summary text-rsecondary-text text-[16px]">{movies[currentBanner]?.summary}</p>      
                     </div>
                     <div className="banner-buttons flex flex-row gap-4">
                         <WatchButton type={type}/>

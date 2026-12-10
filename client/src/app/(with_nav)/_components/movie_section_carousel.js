@@ -13,7 +13,6 @@ export default function MovieSectionCarousel({type, aspect, className, data, par
         (async () => {
             
             let data = await getMovies(params);
-            console.log(data.movies)
             setMovies(data.movies)
         })()
     }, [])
