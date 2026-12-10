@@ -3,7 +3,7 @@ use chrono::NaiveDate;
 use serde::Deserialize;
 use sqlx::PgPool;
 
-use crate::{errors::internal_server_error, routes::genres};
+use crate::{errors::internal_server_error};
 
 #[derive(Debug, Deserialize)]
 pub struct PathInfo {
@@ -26,7 +26,11 @@ pub struct Movie {
     #[serde(rename = "portraitUrl")]
     pub portrait_url: String,
     #[serde(rename = "bannerUrl")]
-    pub banner_url: String
+    pub banner_url: String,
+    #[serde(rename = "videoUrl")]
+    pub video_url: String,
+    #[serde(rename = "hlsUrl")]
+    pub hls_url: String
 }
 
 pub async fn get_one(
@@ -82,7 +86,9 @@ async fn select_one_movie(
         stars: record.stars,
         summary: record.summary,
         portrait_url: record.portrait_url,
-        banner_url: record.banner_url
+        banner_url: record.banner_url,
+        video_url: record.video_url,
+        hls_url: record.hls_url
     })
 }
 

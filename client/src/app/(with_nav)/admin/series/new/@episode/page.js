@@ -68,11 +68,10 @@ export default function Episode() {
 
     useEffect(() => {
         
-        console.log(activeLink)
         let currentSeason = seasons.find((s) => {
             return s.key === activeSeasonLink
         })
-        console.log(currentSeason)
+       
         let episode = currentSeason?.data?.episodes?.find((e) => {
             return e.key === activeLink
         })
@@ -86,7 +85,7 @@ export default function Episode() {
     }
 
     const handleUploadEpisodeDetails = async () => {
-        console.log(seasonId)
+        
         let index = +indexRef.current.value
         let title = titleRef.current.value
         let releaseDate = releaseDateRef.current.value
@@ -179,7 +178,7 @@ export default function Episode() {
 
     const handleUploadVideo = ( ref, progress, setProgress, setRate, setSize ) => {
         return async () => {
-            console.log("handling video upload")
+           
             let file = videoRef.current.files[0];
             
             if (file && episodeId) {

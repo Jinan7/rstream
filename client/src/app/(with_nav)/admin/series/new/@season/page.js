@@ -35,7 +35,7 @@ export default function Season() {
     let handleSetEpisodePage = useHandleSetEpisodePage()
 
     useEffect(() => {
-        console.log("season page running")
+        
         let season = seasons.find((s) => {
             return s.key === activeLink
         })

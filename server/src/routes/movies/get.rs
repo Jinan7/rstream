@@ -181,7 +181,11 @@ async fn select_movies(
             FROM movies JOIN movie_genre_relation
             ON movies.id = movie_genre_relation.movie_id
             WHERE movie_genre_relation.genre_id = $1
-            ORDER BY $2 DESC
+            ORDER BY 
+                CASE WHEN $2 = 'release_date' THEN release_date END DESC,
+                CASE WHEN $2 = 'rating' THEN rating END DESC,
+            rating DESC,
+            release_date DESC
             LIMIT $3
         "#,
         genre,

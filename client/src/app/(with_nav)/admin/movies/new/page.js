@@ -207,7 +207,7 @@ export default function Page() {
 
     const handleUploadVideo = ( ref, progress, setProgress, setRate, setSize ) => {
         return async () => {
-            console.log("handling video upload")
+
             let file = videoRef.current.files[0];
             
             if (file && id) {
