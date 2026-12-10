@@ -81,7 +81,7 @@ export default function BannerCarouselWeb({ children, type }) {
                         <p className="movie-summary text-rsecondary-text text-[16px]">{movies[currentBanner]?.summary}</p>      
                     </div>
                     <div className="banner-buttons flex flex-row gap-4">
-                        <WatchButton type={type}/>
+                        <WatchButton type={type} id={movies[currentBanner]?.id}/>
                         <DownloadButton/>
                         
                     </div>

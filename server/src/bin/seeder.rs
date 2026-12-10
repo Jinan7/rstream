@@ -5,7 +5,6 @@ use serde::Deserialize;
 use serde_json;
 use chrono::NaiveDate;
 use sqlx::{Executor, PgPool, Postgres, Row, Transaction};
-use tracing_subscriber::fmt::format;
 
 const FIVE_GB: u64 = 5 * 1024 * 1024;
 #[derive(Debug, Deserialize)]
