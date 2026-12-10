@@ -45,7 +45,7 @@ export default function BannerCarouselWeb({ children, type }) {
                 }}
                 plugins={[
                     Autoplay({
-                        delay: 10000
+                        delay: 30000
                     })
                 ]}
                 setApi={setApi}
@@ -71,9 +71,9 @@ export default function BannerCarouselWeb({ children, type }) {
                         <div className="flex flex-col gap-3">
                             <h1 className="text-rsurface-text text-[25px] font-extrabold">{movies[currentBanner]?.title}</h1>
                             <div className="movie-meta-data flex flex-row items-center gap-1.5">
-                                <p className="text-rsurface-text">{new Date(movies[currentBanner]?.releaseDate).getFullYear()}</p>
+                                <p className="text-rsurface-text">{new Date(movies[currentBanner]?.releaseDate ?? Date.now())?.getFullYear()}</p>
                                 <Dot className="text-white"/>
-                                <p className="text-rsurface-text">{prettyMilliseconds(movies[currentBanner]?.duration * 60 * 1000)}</p>
+                                <p className="text-rsurface-text">{prettyMilliseconds((movies[currentBanner]?.duration ?? 0)* 60 * 1000)}</p>
                                 {/* <Dot className="text-white"/>
                                 <p className="text-rsurface-text">{`RT: ${movies[currentBanner]?.rating}`}%</p> */}
                             </div>
