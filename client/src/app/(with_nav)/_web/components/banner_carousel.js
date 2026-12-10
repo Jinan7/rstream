@@ -30,6 +30,7 @@ export default function BannerCarouselWeb({ children, type }) {
 
     useEffect(() => {
 
+        setCurrentBanner(api?.selectedSnap ?? 0)
         api?.on("settle", (event) => {
             setCurrentBanner(event.selectedScrollSnap())
         })

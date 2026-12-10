@@ -119,8 +119,8 @@ export default function MovieSectionCarousel({type, aspect, className, data, par
                         <CarouselItem key={data.id} className={`${className}`}>
                             {
                                 aspect === "aspect-16/9" ?
-                                <MovieCard data={data} className={aspect}/> :
-                                <MovieCardPortrait data={data} className={aspect}/>
+                                <MovieCard data={data} className={aspect} tv={type}/> :
+                                <MovieCardPortrait data={data} className={aspect} tv={type}/>
                             }
                         </CarouselItem>
                     )

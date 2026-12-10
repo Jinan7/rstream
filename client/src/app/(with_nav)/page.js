@@ -109,7 +109,7 @@ export default function Home() {
                 
                         {
                             data.map(
-                            category => <MovieSection key={category.key} label={category.section_name} className={category.className} aspect={category.aspect} params={category.params}/>
+                            category => <MovieSection key={category.key} label={category.section_name} className={category.className} aspect={category.aspect} params={category.params} type={"movie"}/>
                             )
                         }
                     </div> 
