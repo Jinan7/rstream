@@ -1,3 +1,4 @@
+'use client'
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import WatchButton from "@/app/(with_nav)/_components/watch_button";
 import DownloadButton from "@/app/(with_nav)/_components/download_button";
@@ -6,37 +7,25 @@ import { Dot, Download, Play } from "lucide-react";
 import Banner from "@/app/(with_nav)/_components/banner";
 import LeftIconButton from "@/app/(with_nav)/_components/left_icon_button";
 import RightIconButton from "@/app/(with_nav)/_components/right_icon_button";
+import { useEffect, useState } from "react";
+import { getMovies } from "../../_lib/api";
 
 export default function BannerCarouselWeb({ children, type }) {
-    const banners = [
-        {
-            id: 1,
-            url: "/images/avatar_fire_and_ash.jpg",
-            title: "AVATAR 3: FIRE AND ASH",
-            release_year: 2023,
-            duration: 3,
-            rating: 8.2,
-            description: ""
-        },
-        {
-            id: 2,
-            url: "/images/avatar_fire_and_ash.jpg",
-            title: "AVATAR 3: FIRE AND ASH",
-            release_year: 2026,
-            duration: 3,
-            rating: 8.2,
-            description: ""
-        },
-        {
-            id: 3,
-            url: "/images/avatar_fire_and_ash.jpg",
-            title: "AVATAR 3: FIRE AND ASH",
-            release_year: 2019,
-            duration: 3,
-            rating: 8.2,
-            description: ""
-        }
-    ]
+
+    let [movies, setMovies] = useState([])
+    useEffect(() => {
+
+        (async () => {     
+            let data = await getMovies({
+                category: "new",
+                limit: 5
+            });
+            console.log(data.movies)
+            setMovies(data.movies)
+        })()
+    }, [])
+
+
 
     return (
         <div className="rounded-[8px] overflow-hidden">
@@ -51,12 +40,12 @@ export default function BannerCarouselWeb({ children, type }) {
                     })
                 ]}
             >
-                <CarouselContent className="h-100 rounded-md -mt-0">
+                <CarouselContent className="h-[512px] rounded-md -mt-0">
                     {
-                        banners.map( data => 
+                        movies.map( data => 
                             <CarouselItem key={data.id} className="basis-1/1 pt-0 rounded-md">
                                 <Banner 
-                                    image_url={data.url}
+                                    image_url={data.bannerUrl}
                                 />
                             </CarouselItem>
                         )

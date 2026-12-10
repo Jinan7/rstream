@@ -18,43 +18,71 @@ export default function Home() {
         key: 1,
         section_name: "New",
         className: landscape,
-        aspect: "aspect-16/9"
+        aspect: "aspect-16/9",
+        params: {
+            category: "new",
+            limit: 20,
+        }
     },
     {
         key: 2,
         section_name: "Adventure",
         className: portrait,
-        aspect: "aspect-9/16"
+        aspect: "aspect-9/16",
+        params: {
+            genre: "adventure",
+            limit: 20,
+        }
     },
     {
         key: 3,
         section_name: "Action",
         className: portrait,
-        aspect: "aspect-9/16"
+        aspect: "aspect-9/16",
+        params: {
+            genre: "action",
+            limit: 20,
+        }
     },
     {
         key: 4,
         section_name: "Popular",
         className: landscape,
-        aspect: "aspect-16/9"
+        aspect: "aspect-16/9",
+        params: {
+            category: "popular",
+            limit: 20,
+        }
     },
     {
         key: 5,
         section_name: "Comedy",
         className: portrait,
-        aspect: "aspect-9/16"
+        aspect: "aspect-9/16",
+        params: {
+            genre: "comedy",
+            limit: 20,
+        }
     },
     {
         key: 6,
         section_name: "Drama",
         className: portrait,
-        aspect: "aspect-9/16"
+        aspect: "aspect-9/16",
+        params: {
+            genre: "drama",
+            limit: 20,
+        }
     },
     {
         key: 7,
         section_name: "Anime",
         className: portrait,
-        aspect: "aspect-9/16"
+        aspect: "aspect-9/16",
+        params: {
+            genre: "anime",
+            limit: 20,
+        }
     },
   ]
 
@@ -81,7 +109,7 @@ export default function Home() {
                 
                         {
                             data.map(
-                            category => <MovieSection key={category.key} label={category.section_name} className={category.className} aspect={category.aspect}/>
+                            category => <MovieSection key={category.key} label={category.section_name} className={category.className} aspect={category.aspect} params={category.params}/>
                             )
                         }
                     </div> 
