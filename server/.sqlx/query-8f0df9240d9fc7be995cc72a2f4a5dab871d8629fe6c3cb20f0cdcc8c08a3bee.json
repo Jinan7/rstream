@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "\n            SELECT \n                series.id,\n                title,\n                duration,\n                release_date,\n                directors,\n                writers,\n                stars,\n                imdb_rating,\n                popularity,\n                portrait_url,\n                banner_url,\n                summary\n             FROM series\n        ",
+  "query": "\n            SELECT \n                movies.id,\n                title,\n                duration,\n                release_date,\n                directors,\n                writers,\n                stars,\n                rating,\n                portrait_url,\n                banner_url,\n                summary\n            FROM movies\n            ORDER BY \n                CASE WHEN $1 = 'release_date' THEN release_date END DESC,\n                CASE WHEN $1 = 'rating' THEN rating END DESC\n            LIMIT $2\n        ",
   "describe": {
     "columns": [
       {
@@ -9,7 +9,7 @@
         "type_info": "Uuid",
         "origin": {
           "Table": {
-            "table": "series",
+            "table": "movies",
             "name": "id"
           }
         }
@@ -20,7 +20,7 @@
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "series",
+            "table": "movies",
             "name": "title"
           }
         }
@@ -31,7 +31,7 @@
         "type_info": "Int4",
         "origin": {
           "Table": {
-            "table": "series",
+            "table": "movies",
             "name": "duration"
           }
         }
@@ -42,7 +42,7 @@
         "type_info": "Date",
         "origin": {
           "Table": {
-            "table": "series",
+            "table": "movies",
             "name": "release_date"
           }
         }
@@ -53,7 +53,7 @@
         "type_info": "TextArray",
         "origin": {
           "Table": {
-            "table": "series",
+            "table": "movies",
             "name": "directors"
           }
         }
@@ -64,7 +64,7 @@
         "type_info": "TextArray",
         "origin": {
           "Table": {
-            "table": "series",
+            "table": "movies",
             "name": "writers"
           }
         }
@@ -75,72 +75,63 @@
         "type_info": "TextArray",
         "origin": {
           "Table": {
-            "table": "series",
+            "table": "movies",
             "name": "stars"
           }
         }
       },
       {
         "ordinal": 7,
-        "name": "imdb_rating",
+        "name": "rating",
         "type_info": "Float8",
         "origin": {
           "Table": {
-            "table": "series",
-            "name": "imdb_rating"
+            "table": "movies",
+            "name": "rating"
           }
         }
       },
       {
         "ordinal": 8,
-        "name": "popularity",
-        "type_info": "Int4",
-        "origin": {
-          "Table": {
-            "table": "series",
-            "name": "popularity"
-          }
-        }
-      },
-      {
-        "ordinal": 9,
         "name": "portrait_url",
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "series",
+            "table": "movies",
             "name": "portrait_url"
           }
         }
       },
       {
-        "ordinal": 10,
+        "ordinal": 9,
         "name": "banner_url",
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "series",
+            "table": "movies",
             "name": "banner_url"
           }
         }
       },
       {
-        "ordinal": 11,
+        "ordinal": 10,
         "name": "summary",
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "series",
+            "table": "movies",
             "name": "summary"
           }
         }
       }
     ],
     "parameters": {
-      "Left": []
+      "Left": [
+        "Text",
+        "Int8"
+      ]
     },
     "nullable": [
-      false,
       false,
       false,
       false,
@@ -154,5 +145,5 @@
       false
     ]
   },
-  "hash": "5e456314d31c44ff397ddc94127290f36bf3b0575f8dcad0f506b9dd501b5576"
+  "hash": "8f0df9240d9fc7be995cc72a2f4a5dab871d8629fe6c3cb20f0cdcc8c08a3bee"
 }

@@ -1,0 +1,172 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT * FROM MOVIES\n            WHERE id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "title",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "release_date",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "release_date"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "duration",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "duration"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "rating",
+        "type_info": "Float8",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "rating"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "directors",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "directors"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "writers",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "writers"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "stars",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "stars"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "summary",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "summary"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "portrait_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "portrait_url"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "banner_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "banner_url"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "video_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "video_url"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "hls_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "hls_url"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "2bc41a2ab5333f616b975c017d35e244e4a3c988699b1b03f71d41a3b9d5cc68"
+}

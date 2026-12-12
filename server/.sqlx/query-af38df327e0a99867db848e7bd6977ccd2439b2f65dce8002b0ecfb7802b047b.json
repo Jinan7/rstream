@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n\n            SELECT \n                genre\n            FROM movies \n            JOIN movie_genre_relation ON movies.id = movie_genre_relation.movie_id\n            JOIN genres ON movie_genre_relation.genre_id = genres.id\n            WHERE movies.id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "genre",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "genres",
+            "name": "genre"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "af38df327e0a99867db848e7bd6977ccd2439b2f65dce8002b0ecfb7802b047b"
+}

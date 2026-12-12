@@ -1,0 +1,150 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT \n                movies.id,\n                movies.title,\n                movies.duration,\n                movies.release_date,\n                movies.directors,\n                movies.writers,\n                movies.stars,\n                movies.rating,\n                movies.portrait_url,\n                movies.banner_url,\n                movies.summary\n            FROM movies JOIN movie_genre_relation\n            ON movies.id = movie_genre_relation.movie_id\n            WHERE movie_genre_relation.genre_id = $1\n            ORDER BY \n                CASE WHEN $2 = 'release_date' THEN release_date END DESC,\n                CASE WHEN $2 = 'rating' THEN rating END DESC,\n            rating DESC,\n            release_date DESC\n            LIMIT $3\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "title",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "duration",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "duration"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "release_date",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "release_date"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "directors",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "directors"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "writers",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "writers"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "stars",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "stars"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "rating",
+        "type_info": "Float8",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "rating"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "portrait_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "portrait_url"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "banner_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "banner_url"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "summary",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "movies",
+            "name": "summary"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "7a9c37778052e64e0f75541f6990bc5c5fbb4ef6b823b07c7f0a0712054286ba"
+}

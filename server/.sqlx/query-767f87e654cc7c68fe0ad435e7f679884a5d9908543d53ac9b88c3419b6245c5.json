@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "\n            SELECT \n                movies.id,\n                title,\n                duration,\n                release_date,\n                directors,\n                writers,\n                stars,\n                imdb_rating,\n                popularity,\n                portrait_url,\n                banner_url,\n                summary\n             FROM movies\n        ",
+  "query": "\n            SELECT \n                series.id,\n                title,\n                duration,\n                release_date,\n                directors,\n                writers,\n                stars,\n                rating,\n                portrait_url,\n                banner_url,\n                summary\n             FROM series\n        ",
   "describe": {
     "columns": [
       {
@@ -9,7 +9,7 @@
         "type_info": "Uuid",
         "origin": {
           "Table": {
-            "table": "movies",
+            "table": "series",
             "name": "id"
           }
         }
@@ -20,7 +20,7 @@
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "movies",
+            "table": "series",
             "name": "title"
           }
         }
@@ -31,7 +31,7 @@
         "type_info": "Int4",
         "origin": {
           "Table": {
-            "table": "movies",
+            "table": "series",
             "name": "duration"
           }
         }
@@ -42,7 +42,7 @@
         "type_info": "Date",
         "origin": {
           "Table": {
-            "table": "movies",
+            "table": "series",
             "name": "release_date"
           }
         }
@@ -53,7 +53,7 @@
         "type_info": "TextArray",
         "origin": {
           "Table": {
-            "table": "movies",
+            "table": "series",
             "name": "directors"
           }
         }
@@ -64,7 +64,7 @@
         "type_info": "TextArray",
         "origin": {
           "Table": {
-            "table": "movies",
+            "table": "series",
             "name": "writers"
           }
         }
@@ -75,62 +75,51 @@
         "type_info": "TextArray",
         "origin": {
           "Table": {
-            "table": "movies",
+            "table": "series",
             "name": "stars"
           }
         }
       },
       {
         "ordinal": 7,
-        "name": "imdb_rating",
+        "name": "rating",
         "type_info": "Float8",
         "origin": {
           "Table": {
-            "table": "movies",
-            "name": "imdb_rating"
+            "table": "series",
+            "name": "rating"
           }
         }
       },
       {
         "ordinal": 8,
-        "name": "popularity",
-        "type_info": "Int4",
-        "origin": {
-          "Table": {
-            "table": "movies",
-            "name": "popularity"
-          }
-        }
-      },
-      {
-        "ordinal": 9,
         "name": "portrait_url",
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "movies",
+            "table": "series",
             "name": "portrait_url"
           }
         }
       },
       {
-        "ordinal": 10,
+        "ordinal": 9,
         "name": "banner_url",
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "movies",
+            "table": "series",
             "name": "banner_url"
           }
         }
       },
       {
-        "ordinal": 11,
+        "ordinal": 10,
         "name": "summary",
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "movies",
+            "table": "series",
             "name": "summary"
           }
         }
@@ -150,9 +139,8 @@
       false,
       false,
       false,
-      false,
       false
     ]
   },
-  "hash": "0d24e9bbc4c82ebc5eb0789d19a2d4e3f925a3406e348649f78253f7c13fb321"
+  "hash": "767f87e654cc7c68fe0ad435e7f679884a5d9908543d53ac9b88c3419b6245c5"
 }
